@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Первый сайт. Часть 2 — InkCode</title><style>
+:root{
+  --bg:#ffffff; --text:#1a1a1a; --muted:#6b6b6b; --faint:#9a9a9a;
+  --accent:#2f6fb3; --accent-soft:#f1f5f9; --border:#e6e6e6; --line:#d4d4d4;
+  --err:#b23a3a;
+  --code-bg:#f7f7f7; --code-text:#2b2b2b; --code-kw:#2f6fb3; --code-fn:#1f1f1f;
+  --code-str:#3d7a4f; --code-num:#8a5a2b; --code-com:#9a9a9a;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --mono:"JetBrains Mono","Fira Code","SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+
+.topnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.topnav .wrap{display:flex;align-items:center;gap:14px;min-height:56px}
+.brand{font-weight:700;letter-spacing:-.02em;white-space:nowrap;color:var(--text);text-decoration:none;font-size:18px}
+.brand span{color:var(--text)}
+.brand small{font-weight:500;color:var(--muted);font-size:13px;margin-left:6px}
+.navlinks{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:8px 0;margin-left:auto}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{flex:0 0 auto;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;padding:5px 9px;border-radius:8px;white-space:nowrap}
+.navlinks a:hover{color:var(--text)}
+.navlinks a.active{color:var(--text);background:var(--accent-soft)}
+
+.hero{padding:56px 0 28px}
+.hero .tag{display:inline-block;color:var(--muted);font-weight:500;font-size:14px;letter-spacing:.02em;margin-bottom:12px}
+.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em;font-weight:700}
+.hero p{margin:0;color:var(--muted);font-size:18px;max-width:640px}
+
+section.card{padding:40px 0;border-top:1px solid var(--border)}
+section.card h2{display:flex;align-items:baseline;gap:12px;font-size:clamp(22px,3.2vw,27px);line-height:1.25;margin:0 0 16px;letter-spacing:-.01em;font-weight:700}
+.num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 6px;border-radius:50%;border:1px solid var(--line);color:var(--muted);font-size:15px;font-weight:600}
+h3{font-size:18px;margin:24px 0 8px;font-weight:600}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:24px}
+li{margin:4px 0}
+li::marker{color:var(--faint)}
+strong{font-weight:600}
+
+code{font-family:var(--mono);font-size:.88em;background:var(--code-bg);border:1px solid var(--border);color:var(--text);padding:0 5px;border-radius:5px;white-space:nowrap}
+code.err{color:var(--err)}
+
+.def{border-left:3px solid var(--line);padding:4px 0 4px 16px;margin:0 0 16px;font-weight:600;font-size:18px}
+.callout{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:18px 0 0}
+.callout b.label{color:var(--text)}
+.mistakes{border-left:3px solid var(--line);padding:4px 0 4px 16px;margin:18px 0 0}
+.mistakes b.label{color:var(--err)}
+.mistakes ul{margin:6px 0 0}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.chips li{border:1px solid var(--border);border-radius:999px;padding:3px 12px;font-size:15px}
+
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 14px;padding:0;list-style:none}
+.flow li{border:1px solid var(--border);border-radius:8px;padding:4px 12px;font-size:15px}
+.flow li.arrow{border:0;padding:0 2px;color:var(--faint);font-weight:600}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.box{border-top:1px solid var(--border);padding:12px 0 0}
+.box h3{margin:0 0 8px}
+.box ul{margin:0}
+
+.code{position:relative;margin:12px 0 16px;border-radius:8px;overflow:hidden;background:var(--code-bg);border:1px solid var(--border)}
+.code .head{display:flex;justify-content:space-between;align-items:center;padding:5px 6px 5px 16px;border-bottom:1px solid var(--border);color:var(--muted);font-size:12px;font-family:var(--mono)}
+.code button{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer}
+.code button:hover{color:var(--text);border-color:var(--muted)}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:15px;line-height:1.55;color:var(--code-text);tab-size:4}
+.code pre.out{background:#fbfbfb;border-top:1px solid var(--border);color:#444}
+.code .outlabel{font-family:var(--sans);color:var(--faint);font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:6px 16px 0;background:#fbfbfb;border-top:1px solid var(--border)}
+.k{color:var(--code-kw)} .f{color:var(--code-fn);font-weight:600} .s{color:var(--code-str)} .n{color:var(--code-num)} .c{color:var(--code-com)}
+.bad{color:var(--err);text-decoration:wavy underline var(--err)}
+
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:14px}
+tr:last-child td{border-bottom:0}
+td code{white-space:normal}
+
+footer{padding:28px 0 40px;border-top:1px solid var(--border);color:var(--muted);font-size:14px;text-align:center}
+footer .brand{font-size:16px}
+footer p{margin:4px 0 0}
+
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .topnav .wrap{flex-direction:column;align-items:stretch;gap:0;padding-top:8px}
+  .navlinks{margin-left:0;padding:6px 0 8px}
+  section.card{padding:30px 0}
+  .grid2{grid-template-columns:1fr;gap:18px}
+  .hero{padding:32px 0 20px}
+  .code pre{font-size:14px}
+}
+@media print{.topnav,.code button{display:none}}
+
+:root{--bg:#fff;--text:#202124;--muted:#65676d;--border:#e7e8eb;--line:#d6d8dd;--accent:#315c9b;--accent-soft:#eef3fa;--code-bg:#f5f6f8;--code-text:#25272b;--code-fn:#315c9b;--code-kw:#315c9b;--faint:#737780;--err:#a33b3b}
+html{scroll-padding-top:28px}body{font-size:15px;line-height:1.6}.wrap{max-width:850px;padding:0 36px}.topnav{position:fixed;inset:0 auto 0 0;width:254px;background:var(--bg);border-right:1px solid var(--border);border-bottom:0;backdrop-filter:none}.topnav .wrap{display:flex;flex-direction:column;align-items:stretch;padding:30px 20px;gap:24px;height:100%}.brand{font-size:22px}.navlinks{display:flex;flex-direction:column;overflow:auto;margin:0;padding:0;gap:3px}.navtitle{font-size:10px;letter-spacing:.13em;color:var(--muted);font-weight:700;margin:0 10px 10px}.navlinks a{font-size:13px;padding:8px 10px;border-radius:6px;white-space:normal}.navlinks a.active{background:var(--accent-soft);color:var(--accent)}.hero,main,footer{margin-left:254px!important}.hero{padding:42px 0 24px}.hero h1{font-size:clamp(25px,3vw,36px);letter-spacing:-.04em}.hero .tag{font-size:11px;letter-spacing:.14em;font-weight:700}.hero p{font-size:15px}main.wrap{max-width:920px;margin-right:auto}section.card{padding:25px 0}section.card h2{font-size:22px;display:block;margin-bottom:12px}h3{font-size:16px;margin:17px 0 7px}.def{font-size:16px;border:0;padding:0;margin-bottom:12px}.callout,.mistakes{border-left:2px solid var(--line);padding:6px 12px;margin:12px 0;background:var(--code-bg)}.code{margin:9px 0 12px;border-radius:7px}.code pre{font-size:13px;padding:11px 14px}.code .head{padding:4px 8px 4px 14px}.code button{background:var(--bg);color:var(--muted);font-size:11px}.code pre.out,.code .outlabel{background:var(--bg);color:var(--muted)}table{font-size:14px}th,td{padding:9px 10px}#cheat{border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:12px}details{margin:8px 0}summary{cursor:pointer;color:var(--muted);font-size:13px;padding:5px 0}summary:hover{color:var(--accent)}#theme{margin-top:auto;align-self:flex-start;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);padding:6px 12px;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}html[data-theme=dark]{color-scheme:dark;--bg:#18191c;--text:#e5e7eb;--muted:#a9adb5;--faint:#a9adb5;--border:#34363c;--line:#454851;--accent:#a5c7ff;--accent-soft:#252f40;--code-bg:#222429;--code-text:#e5e7eb;--code-fn:#a5c7ff;--code-kw:#a5c7ff;--code-str:#a2d4a9;--code-num:#e3ba86;--err:#f0a0a0} @media(min-width:1200px){main.wrap{margin-left:calc(254px + (100vw - 254px - 920px)/2)!important}}@media(max-width:760px){html{scroll-padding-top:105px}.topnav{position:sticky;top:0;width:100%;border-right:0;border-bottom:1px solid var(--border)}.topnav .wrap{padding:10px 16px;gap:5px;position:relative}.navlinks{flex-direction:row;overflow-x:auto}.navlinks a{white-space:nowrap}.navtitle{display:none}#theme{position:absolute;right:16px;top:8px}.hero,main,footer{margin-left:0!important}.wrap{padding:0 18px}.hero{padding:28px 0 20px}.hero h1{font-size:28px}.grid2{grid-template-columns:1fr}section.card{padding:22px 0}}@media print{.hero,main,footer{margin-left:0!important}.topnav{display:none}details{display:block}}
+.hero .wrap{max-width:920px} @media(min-width:761px) and (max-width:1199px){.hero .wrap{margin-left:0}}
+
+/* Компактный справочник Алгоритмика */
+html{scroll-padding-top:20px}
+body{min-width:320px}
+.wrap{max-width:920px}
+.topnav .wrap{gap:16px}
+.brand small{display:block;margin-left:0;margin-top:3px;letter-spacing:.06em;text-transform:uppercase;font-size:10px}
+.navlinks a{transition:background .15s,color .15s}
+.hero{padding-bottom:18px}
+.hero h1{max-width:780px}
+.hero p{max-width:720px}
+section.card{padding:22px 0}
+#cheat{padding:18px 22px}
+#cheat h2{margin-bottom:6px}
+.section-text{margin-top:0;max-width:720px}
+.keyline{margin:0 0 12px;color:var(--text);font-size:15px;line-height:1.55}
+section.card h2{letter-spacing:-.025em}
+.code pre{white-space:pre;tab-size:4;line-height:1.55}
+.code code{white-space:inherit;border:0;padding:0;background:none;color:inherit;font-size:inherit}
+.code .head span{font-family:var(--sans);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.code pre .k,.code pre .kd{color:var(--code-kw);font-weight:600}
+.code pre .nb,.code pre .nf{color:var(--code-fn)}
+.code pre .s,.code pre .s1,.code pre .s2{color:var(--code-str)}
+.code pre .mi,.code pre .mf{color:var(--code-num)}
+.code pre .c1,.code pre .cm{color:var(--code-com)}
+.code pre .o{color:var(--text)}
+.back-link{text-decoration:none;font-size:12px;color:var(--muted);display:block;margin-bottom:12px}
+.back-link:hover{color:var(--accent)}
+.navlink-lessons{font-size:11px;font-weight:650;letter-spacing:.05em;margin:8px 10px 0;color:var(--muted);text-transform:uppercase}
+.navlinks .navsep{border-top:1px solid var(--border);margin:10px 0 6px}
+.lesson-pager{display:flex;gap:12px;justify-content:space-between;margin:28px 0 36px}
+.lesson-pager a{border:1px solid var(--border);border-radius:8px;padding:12px 15px;text-decoration:none;color:var(--text);font-size:13px;flex:1}
+.lesson-pager a:hover{border-color:var(--accent);color:var(--accent)}
+.lesson-pager a:last-child{text-align:right}
+.meta-info{font-size:12px;color:var(--muted);margin:0 0 20px}
+.search{width:100%;font-size:14px;outline:none;border:1px solid var(--border);border-radius:8px;padding:12px 14px;background:var(--bg);color:var(--text);margin:8px 0 24px}
+.search:focus{border-color:var(--accent)}
+.lesson-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:40px}
+.lesson-item{display:flex;gap:12px;align-items:start;padding:15px;border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--text);min-height:76px}
+.lesson-item:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lesson-item .lesson-n{color:var(--muted);font-family:var(--mono);font-size:12px;margin-top:2px}
+.lesson-item b{font-size:14px;display:block;font-weight:600;line-height:1.4}
+.lesson-item small{font-size:12px;color:var(--muted);display:block;margin-top:5px}
+.count{font-size:12px;color:var(--muted)}
+.cheat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cheat-grid .mini{padding:10px 12px;background:var(--code-bg);border-radius:7px;min-width:0}
+.mini code{white-space:normal;overflow-wrap:anywhere;line-height:1.6}
+.mini .hint{color:var(--muted);display:block;font-size:12px;margin-top:5px}
+.toplinks{display:flex;gap:10px;align-items:center;margin-top:14px}
+.toplinks a{text-decoration:none;color:var(--muted);font-size:12px}
+.toplinks a:hover{color:var(--accent)}
+.source-note{margin-top:22px;font-size:12px;color:var(--muted)}
+footer{margin-top:28px}
+#theme{min-height:30px}
+@media(min-width:761px){.hero .wrap{max-width:920px}}
+@media(max-width:760px){.lesson-list{grid-template-columns:1fr}.cheat-grid{grid-template-columns:1fr}#cheat{padding:15px}.lesson-pager a{padding:10px}.hero h1{font-size:28px}.hero p{font-size:14px}}
+@media print{.lesson-pager,.toplinks,.back-link{display:none!important}.hero,main{margin:0!important}.code pre{overflow:visible;white-space:pre-wrap}}
+
+.lesson-item[hidden]{display:none!important}
+
+:root{--accent:#183b70;--accent-soft:#eaf0fa;--code-fn:#183b70;--code-kw:#183b70}
+.topnav{background:#102746;border-color:#203c60;color:#f1f5fc}.topnav .brand,.topnav .brand small{color:#f1f5fc}.topnav .navtitle{color:#a9bdd8}.topnav .navlinks a{color:#d5e2f4}.topnav .navlinks a:hover,.topnav .navlinks a.active{background:#25466e;color:#fff}.topnav #theme{background:#193657;color:#f1f5fc;border-color:#476184}.hero .tag{color:var(--accent)}
+html[data-theme=dark]{--bg:#101a2b;--text:#e5edf8;--muted:#a9bbd1;--border:#30435e;--line:#405575;--accent:#a8c9ff;--accent-soft:#213858;--code-bg:#192941;--code-text:#e5edf8;--code-fn:#a8c9ff;--code-kw:#a8c9ff}html[data-theme=dark] .topnav{background:#0b1c34}
+
+:root{--accent:#7042b8;--accent-soft:#f1eafa;--code-kw:#7042b8} body{background:#fcfbfe} .topnav{background:#302047!important;color:#f4edff!important} .topnav .brand,.topnav .brand small,.topnav .navtitle,.topnav .navlinks a{color:#e9def9!important} .topnav .navlinks a.active,.topnav .navlinks a:hover{background:#594078!important;color:white!important} [data-theme="dark"]{--accent:#c5a6ff;--accent-soft:#35264b;--bg:#181321;--code-bg:#21192c} [data-theme="dark"] body{background:var(--bg)} [data-theme="dark"] .topnav{background:#261a38!important} .quick-list{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.quick-list a{padding:10px 14px;border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--text);font-size:15px}.quick-list a:hover{background:var(--accent-soft)}</style></head><body><nav class="topnav" aria-label="Содержание"><div class="wrap"><div class="brand">InkCode<small>Вёрстка · теория</small></div><div class="navlinks"><div class="navtitle">СОДЕРЖАНИЕ</div><a href="#s1">Изображение в HTML</a><a href="#s2">Фоновая картинка</a><a href="#s3">Размер и положение</a><a href="#s4">Градиент</a></div><button id="theme" aria-label="Переключить тему" type="button">◐</button></div></nav><header class="hero" id="top"><div class="wrap"><span class="tag">ВЁРСТКА / 06</span><h1>Первый сайт. Часть 2</h1><p>Изображения, фон и градиенты.</p></div></header><main class="wrap"><section class="card" id="s1"><h2>Изображение в HTML</h2><p class="section-text">img — самостоятельный элемент. src задаёт путь, alt — текстовое описание.</p><div class="code"><div class="head"><span>HTML</span><button class="copy" type="button">Копировать</button></div><pre><code><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;images/photo.jpg&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;Пейзаж&quot;</span><span class="p">&gt;</span></code></pre></div></section><section class="card" id="s2"><h2>Фоновая картинка</h2><p class="section-text">background-image задаёт декоративный фон. Он не определяет размер блока.</p><div class="code"><div class="head"><span>CSS</span><button class="copy" type="button">Копировать</button></div><pre><code><span class="p">.</span><span class="nc">banner</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">min-height</span><span class="p">:</span><span class="w"> </span><span class="mi">240</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">background-image</span><span class="p">:</span><span class="w"> </span><span class="nb">url</span><span class="p">(</span><span class="s2">&quot;images/photo.jpg&quot;</span><span class="p">);</span><span class="w"> </span><span class="p">}</span></code></pre></div></section><section class="card" id="s3"><h2>Размер и положение</h2><p class="section-text">cover заполняет блок, иногда обрезая картинку. contain показывает её целиком. center центрирует фон.</p><div class="code"><div class="head"><span>CSS</span><button class="copy" type="button">Копировать</button></div><pre><code><span class="p">.</span><span class="nc">banner</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">background-size</span><span class="p">:</span><span class="w"> </span><span class="kc">cover</span><span class="p">;</span><span class="w"> </span><span class="k">background-position</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span><span class="w"> </span><span class="k">background-repeat</span><span class="p">:</span><span class="w"> </span><span class="kc">no-repeat</span><span class="p">;</span><span class="w"> </span><span class="p">}</span></code></pre></div></section><section class="card" id="s4"><h2>Градиент</h2><p class="section-text">linear-gradient создаёт плавный переход цветов. Первый слой фона рисуется поверх последующих.</p><div class="code"><div class="head"><span>CSS</span><button class="copy" type="button">Копировать</button></div><pre><code><span class="p">.</span><span class="nc">banner</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">background-image</span><span class="p">:</span><span class="w"> </span><span class="nb">linear-gradient</span><span class="p">(</span><span class="mi">90</span><span class="kt">deg</span><span class="p">,</span><span class="w"> </span><span class="mh">#0009</span><span class="p">,</span><span class="w"> </span><span class="mh">#0002</span><span class="p">),</span><span class="w"> </span><span class="nb">url</span><span class="p">(</span><span class="s2">&quot;images/photo.jpg&quot;</span><span class="p">);</span><span class="w"> </span><span class="p">}</span></code></pre></div></section><p class="source-note">По материалам курса InkCode · Вёрстка.</p></main><footer><div class="wrap">InkCode · Вёрстка · Урок 6</div></footer><script>
+(function(){
+  const theme = document.getElementById('theme');
+  try {document.documentElement.dataset.theme = localStorage.getItem('ink-web-theme') || 'light';}catch(e){}
+  theme.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try{localStorage.setItem('ink-web-theme', next)}catch(e){}
+  });
+  document.querySelectorAll('.copy').forEach(button => button.addEventListener('click', async () => {
+    const content = button.closest('.code').querySelector('pre').textContent;
+    let ok = false;
+    try{await navigator.clipboard.writeText(content);ok=true}catch(e){
+      const ta = document.createElement('textarea');
+      ta.value = content;
+      ta.style.position = 'fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{ok=document.execCommand('copy')}catch(e){}
+      ta.remove();
+    }
+    const before = button.textContent;
+    button.textContent = ok?'Скопировано ✓':'Не удалось';
+    setTimeout(()=>button.textContent=before,1400);
+  }));
+  const items = [...document.querySelectorAll('.navlinks a[href^="#"]')];
+  const targets = items.map(a => document.querySelector(a.getAttribute('href')));
+  function updateActive(){
+    if(!items.length)return;
+    const limit=innerWidth<=760?145:90;
+    let idx=0;
+    targets.forEach((s,i)=>{if(s && s.getBoundingClientRect().top<=limit)idx=i});
+    items.forEach((a,i)=>a.classList.toggle('active',idx===i));
+  }
+  window.addEventListener('scroll',updateActive,{passive:true});
+  updateActive();
+  const search=document.getElementById('filter');
+  if(search){
+    const cards=[...document.querySelectorAll('.lesson-item')];
+    const count=document.getElementById('count');
+    const filter=()=>{
+      const q=search.value.toLocaleLowerCase('ru').trim();
+      let visible=0;
+      cards.forEach(card=>{
+        const match=card.textContent.toLocaleLowerCase('ru').includes(q);
+        card.hidden=!match;if(match)visible++;
+      });
+      count.textContent='Показано: '+visible+' из '+cards.length;
+    };
+    search.addEventListener('input',filter);
+    filter();
+  }
+})();
+</script></body></html>
